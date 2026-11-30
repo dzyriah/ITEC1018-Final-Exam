@@ -1,0 +1,57 @@
+
+Module main()
+    Declare String phrase
+    Declare String cleaned = ""
+    Declare String currentChar
+    Declare Integer characterCount = 0
+    Declare Integer wordCount = 0
+    Declare Integer index
+    Declare Integer left
+    Declare Integer right
+    Declare Boolean inWord = False
+    Declare Boolean palindrome = True
+
+    Display "Enter a sentence or phrase:"
+    Input phrase
+
+    For index = 0 To length(phrase) - 1
+        Set currentChar = phrase[index]
+
+        If currentChar != " " Then
+            Set characterCount = characterCount + 1
+        End If
+
+        If isWhiteSpace(currentChar) Then
+            Set inWord = False
+        Else
+            If inWord = False Then
+                Set wordCount = wordCount + 1
+                Set inWord = True
+            End If
+        End If
+
+        If isLetter(currentChar) OR isDigit(currentChar) Then
+            Set cleaned = append(cleaned, toLower(currentChar))
+        End If
+    End For
+
+    Set left = 0
+    Set right = length(cleaned) - 1
+
+    While left < right
+        If cleaned[left] != cleaned[right] Then
+            Set palindrome = False
+        End If
+        Set left = left + 1
+        Set right = right - 1
+    End While
+
+    Display "Characters excluding spaces: ", characterCount
+    Display "Number of words: ", wordCount
+
+    If palindrome = True Then
+        Display "This phrase is a palindrome."
+    Else
+        Display "This phrase is not a palindrome."
+    End If
+End Module

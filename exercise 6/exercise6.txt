@@ -1,0 +1,44 @@
+
+Module main()
+    Declare Real prices[10]
+    Declare Real total = 0
+    Declare Real average
+    Declare Real highest
+    Declare Real lowest
+    Declare Integer index
+
+    Display "Beauty Supply Product Prices"
+
+    For index = 0 To 9
+        Display "Enter price for product ", index + 1
+        Input prices[index]
+        Set total = total + prices[index]
+    End For
+
+    Set highest = prices[0]
+    Set lowest = prices[0]
+
+    For index = 1 To 9
+        If prices[index] > highest Then
+            Set highest = prices[index]
+        End If
+
+        If prices[index] < lowest Then
+            Set lowest = prices[index]
+        End If
+    End For
+
+    Set average = total / 10
+
+    Display "Highest price: $", highest formatted to 2 decimal places
+    Display "Lowest price: $", lowest formatted to 2 decimal places
+    Display "Average price: $", average formatted to 2 decimal places
+
+    Display "Prices above the average:"
+
+    For index = 0 To 9
+        If prices[index] > average Then
+            Display "$", prices[index] formatted to 2 decimal places
+        End If
+    End For
+End Module

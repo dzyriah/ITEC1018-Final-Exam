@@ -1,0 +1,71 @@
+
+Module main()
+    Declare Integer menuChoice = 0
+
+    While menuChoice != 4
+        Display "Shape Area Calculator"
+        Display "1. Circle"
+        Display "2. Rectangle"
+        Display "3. Triangle"
+        Display "4. Exit"
+        Display "Enter a choice from 1 to 4:"
+        Input menuChoice
+
+        While menuChoice < 1 OR menuChoice > 4
+            Display "Invalid choice. Enter 1, 2, 3, or 4:"
+            Input menuChoice
+        End While
+
+        Select menuChoice
+            Case 1:
+                Call circleArea()
+            Case 2:
+                Call rectangleArea()
+            Case 3:
+                Call triangleArea()
+            Case 4:
+                Display "Goodbye!"
+        End Select
+    End While
+End Module
+
+Module circleArea()
+    Declare Real radius
+    Declare Real area
+
+    Display "Enter the circle radius:"
+    Input radius
+
+    Set area = 3.14159 * radius * radius
+    Display "Circle area: ", area
+End Module
+
+Module rectangleArea()
+    Declare Real length
+    Declare Real width
+    Declare Real area
+
+    Display "Enter the rectangle length:"
+    Input length
+
+    Display "Enter the rectangle width:"
+    Input width
+
+    Set area = length * width
+    Display "Rectangle area: ", area
+End Module
+
+Module triangleArea()
+    Declare Real base
+    Declare Real height
+    Declare Real area
+
+    Display "Enter the triangle base:"
+    Input base
+
+    Display "Enter the triangle height:"
+    Input height
+
+    Set area = 0.5 * base * height
+    Display "Triangle area: ", area
+End Module

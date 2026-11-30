@@ -1,0 +1,34 @@
+
+Module main()
+    Declare Integer numberOfStudents
+    Declare Integer student
+    Declare Integer highScores = 0
+    Declare Real score
+    Declare Real total = 0
+    Declare Real average
+
+    Display "Class Grade Calculator"
+    Display "How many students are in the class?"
+    Input numberOfStudents
+
+    While numberOfStudents <= 0
+        Display "Enter at least 1 student."
+        Input numberOfStudents
+    End While
+
+    For student = 1 To numberOfStudents
+        Display "Enter the score for student ", student
+        Input score
+
+        Set total = total + score
+
+        If score >= 90 Then
+            Set highScores = highScores + 1
+        End If
+    End For
+
+    Set average = total / numberOfStudents
+
+    Display "Class average: ", average
+    Display "Students who scored 90 or higher: ", highScores
+End Module

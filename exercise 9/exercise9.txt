@@ -1,0 +1,52 @@
+
+Class InventoryItem
+    Private String itemName
+    Private Integer quantity
+    Private Real price
+
+    Constructor InventoryItem(name, amount, itemPrice)
+        Set itemName = name
+        Set quantity = amount
+        Set price = itemPrice
+    End Constructor
+
+    Function getItemName()
+        Return itemName
+    End Function
+
+    Function getQuantity()
+        Return quantity
+    End Function
+
+    Function getPrice()
+        Return price
+    End Function
+
+    Module setQuantity(newQuantity)
+        Set quantity = newQuantity
+    End Module
+
+    Function calculateValue()
+        Return quantity * price
+    End Function
+
+    Module displayItem()
+        Display "Item: ", itemName
+        Display "Quantity: ", quantity
+        Display "Price: $", price formatted to 2 decimal places
+        Display "Total value: $", calculateValue() formatted to 2 decimal places
+    End Module
+End Class
+
+Module main()
+    Declare InventoryItem firstItem = New InventoryItem("Lash Tray", 5, 8.99)
+    Declare InventoryItem secondItem = New InventoryItem("Hair Gel", 3, 6.50)
+
+    Display "Beauty Supply Inventory"
+    Call firstItem.displayItem()
+    Call secondItem.displayItem()
+
+    Call firstItem.setQuantity(8)
+    Display "Updated first item:"
+    Call firstItem.displayItem()
+End Module

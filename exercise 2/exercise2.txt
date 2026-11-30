@@ -1,0 +1,27 @@
+
+Module main()
+    Declare Real gpa
+    Declare Integer satScore
+    Declare Integer actScore
+
+    Display "Scholarship Checker"
+
+    Display "Enter your GPA:"
+    Input gpa
+
+    Display "Enter your SAT score (enter 0 if not taken):"
+    Input satScore
+
+    Display "Enter your ACT score (enter 0 if not taken):"
+    Input actScore
+
+    Display "GPA: ", gpa
+    Display "SAT Score: ", satScore
+    Display "ACT Score: ", actScore
+
+    If gpa >= 3.5 AND (satScore >= 1200 OR actScore >= 25) Then
+        Display "You qualify for the scholarship!"
+    Else
+        Display "You do not qualify for the scholarship."
+    End If
+End Module

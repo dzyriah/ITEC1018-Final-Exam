@@ -1,0 +1,27 @@
+
+Module main()
+    Declare String userEntry
+    Declare Integer courseNumber
+    Declare Boolean validNumber = False
+
+    Display "Course Number Checker"
+
+    While validNumber = False
+        Display "Enter a four-digit even course number:"
+        Input userEntry
+
+        If isInteger(userEntry) Then
+            Set courseNumber = toInteger(userEntry)
+
+            If courseNumber >= 1000 AND courseNumber <= 9999 AND courseNumber MOD 2 = 0 Then
+                Set validNumber = True
+            Else
+                Display "That course number is not valid. Try again."
+            End If
+        Else
+            Display "You must enter a whole number. Try again."
+        End If
+    End While
+
+    Display "Course number ", courseNumber, " is valid!"
+End Module
